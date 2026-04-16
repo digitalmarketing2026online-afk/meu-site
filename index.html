@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Central de Atendimento Financeiro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+header {
+  background: #ffffff;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+header p {
+  font-size: 13px;
+  color: #16a34a;
+}
+
+.topbar {
+  background: #eef2ff;
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  border: 1px solid #e2e8f0;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+p {
+  font-size: 14px;
+  color: #475569;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+/* ANIMAÇÃO */
+.pulse-btn {
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.resume-box {
+  display: none;
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.progress {
+  height: 5px;
+  background: #e2e8f0;
+  margin-top: 10px;
+  display: none;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #2563eb;
+  transition: 1.5s;
+}
+
+.loading-text {
+  font-size: 13px;
+  margin-top: 10px;
+  color: #334155;
+}
+
+.result {
+  display: none;
+  text-align: center;
+}
+
+.highlight {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.cta-strong {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.status-alert {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+footer {
+  background: #fff;
+  padding: 20px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #22c55e;
+  padding: 16px;
+  border-radius: 50%;
+  color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Central de Atendimento</h1>
+<p>Atendimento ativo • Suporte disponível agora</p>
+</header>
+
+<div class="topbar">
+✔ Atendimento em andamento • ✔ Suporte rápido • ✔ Todo Brasil
+</div>
+
+<div class="container">
+
+<div class="resume-box" id="resumeBox">
+<strong>🔁 Continuar atendimento</strong><br>
+<span id="resumeText"></span>
+<button onclick="continuar()">Continuar de onde parei</button>
+</div>
+
+<div class="card">
+<h2>Iniciar atendimento</h2>
+<p>Selecione uma opção abaixo para dar continuidade ao seu atendimento.</p>
+
+<input type="text" id="nome" placeholder="Digite seu nome">
+
+<select id="tipo">
+<option value="">Escolher opção</option>
+<option>Consultar contrato</option>
+<option>Acompanhar parcelas</option>
+<option>Verificar situação</option>
+<option>Informações de quitação</option>
+</select>
+
+<button onclick="iniciar()">Continuar atendimento</button>
+
+<div class="progress" id="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="loading-text" id="loadingText"></div>
+
+</div>
+
+<div class="card result" id="resultado">
+<h2 id="tituloResultado">Atendimento disponível</h2>
+
+<div class="highlight" id="mensagemDinamica"></div>
+
+<div id="statusBox"></div>
+
+<p>Para acessar os detalhes completos e orientações, continue seu atendimento com um especialista.</p>
+
+<div class="cta-strong">
+⚠️ Recomendado continuar agora para evitar atraso no atendimento
+</div>
+
+<button class="pulse-btn" onclick="whats()">📲 Falar com especialista agora</button>
+</div>
+
+<div class="card">
+<h2>Sobre a empresa</h2>
+<p>Somos uma central independente especializada em suporte informativo para clientes com financiamento ativo.</p>
+<p>Atuamos auxiliando na interpretação de informações e direcionamento adequado.</p>
+</div>
+
+<div class="card">
+<h2>Serviços disponíveis</h2>
+<p>✔ Consulta informativa</p>
+<p>✔ Orientação sobre parcelas</p>
+<p>✔ Apoio em regularização</p>
+<p>✔ Informações sobre quitação</p>
+<p>✔ Direcionamento correto</p>
+</div>
+
+<div class="card">
+<h2>Atendimento</h2>
+<p>Segunda a sábado das 08h às 18h</p>
+<p>Atendimento humanizado com suporte ágil.</p>
+</div>
+
+</div>
+
+<footer>
+
+<strong>INFORMAÇÕES INSTITUCIONAIS</strong><br><br>
+
+<strong>Razão informativa da operação</strong><br>
+Central independente de suporte ao usuário com foco em orientação informativa sobre contratos financeiros.<br><br>
+
+<strong>Cadastro</strong><br>
+CNPJ: 65.896.120/0001-64<br><br>
+
+<strong>Endereço</strong><br>
+PC São João Batista, nº 40<br>
+CEP: 06401-070<br>
+Centro - Barueri - SP<br><br>
+
+<strong>Contato</strong><br>
+Telefone/WhatsApp: (11) 94077-1149<br>
+Atendimento em todo território nacional<br><br>
+
+<hr><br>
+
+<strong>POLÍTICA DE PRIVACIDADE</strong><br><br>
+
+A presente política tem como objetivo esclarecer como as informações dos usuários são coletadas, utilizadas e protegidas.<br><br>
+
+Os dados fornecidos são utilizados exclusivamente para fins de atendimento, suporte informativo e melhoria da experiência do usuário.<br><br>
+
+Não realizamos comercialização, compartilhamento indevido ou divulgação de dados pessoais a terceiros, salvo quando necessário para cumprimento de obrigações legais.<br><br>
+
+Utilizamos tecnologias como cookies para otimização da navegação e personalização de conteúdo. O usuário poderá desativar essa funcionalidade diretamente em seu navegador.<br><br>
+
+Apesar da adoção de práticas de segurança, não é possível garantir proteção absoluta em ambientes digitais.<br><br>
+
+<hr><br>
+
+<strong>TERMOS DE USO</strong><br><br>
+
+Este ambiente possui caráter exclusivamente informativo e não realiza operações financeiras, concessão de crédito, emissão de cobranças ou intermediação direta de contratos.<br><br>
+
+Não possuímos vínculo com instituições financeiras, bancos, financeiras ou órgãos governamentais.<br><br>
+
+As informações fornecidas têm natureza orientativa e não substituem os canais oficiais das instituições responsáveis pelos contratos.<br><br>
+
+O uso desta plataforma implica na concordância integral com os termos aqui descritos.<br><br>
+
+<hr><br>
+
+<strong>DECLARAÇÃO DE RESPONSABILIDADE</strong><br><br>
+
+Este site atua como intermediador informativo, com o objetivo de auxiliar usuários na compreensão de informações relacionadas a financiamentos e contratos ativos.<br><br>
+
+Recomendamos sempre a confirmação de dados diretamente com a instituição oficial responsável.<br>
+
+</footer>
+
+<div class="whatsapp" onclick="whats()">💬</div>
+
+<script>
+let escolha = "";
+let nome = "";
+
+window.onload = function(){
+  let nomeSalvo = localStorage.getItem("nome");
+  let tipoSalvo = localStorage.getItem("tipo");
+
+  if(nomeSalvo && tipoSalvo){
+    document.getElementById("resumeBox").style.display = "block";
+    document.getElementById("resumeText").innerText =
+      nomeSalvo + ", você iniciou um atendimento sobre \"" + tipoSalvo + "\"";
+  }
+};
+
+function iniciar(){
+  escolha = document.getElementById("tipo").value;
+  nome = document.getElementById("nome").value;
+
+  if(escolha == "" || nome == ""){
+    alert("Preencha os dados");
+    return;
+  }
+
+  localStorage.setItem("nome", nome);
+  localStorage.setItem("tipo", escolha);
+
+  rodarFluxo();
+}
+
+function continuar(){
+  nome = localStorage.getItem("nome");
+  escolha = localStorage.getItem("tipo");
+
+  document.getElementById("nome").value = nome;
+  document.getElementById("tipo").value = escolha;
+
+  rodarFluxo();
+}
+
+function rodarFluxo(){
+  document.getElementById("progress").style.display = "block";
+  document.getElementById("loadingText").innerText = "Retomando atendimento...";
+
+  setTimeout(()=>{
+    document.getElementById("loadingText").innerText = "Processando solicitação...";
+    document.getElementById("bar").style.width = "60%";
+  },900);
+
+  setTimeout(()=>{
+    document.getElementById("loadingText").innerText = "Finalizando etapa...";
+    document.getElementById("bar").style.width = "100%";
+  },1800);
+
+  setTimeout(()=>{
+    document.getElementById("resultado").style.display = "block";
+
+    document.getElementById("tituloResultado").innerText =
+      "Atendimento disponível para " + nome;
+
+    let mensagens = [
+      "✔ Atendimento pronto para continuidade.",
+      "✔ Existem orientações disponíveis para você.",
+      "✔ Suporte identificado para seu caso."
+    ];
+
+    let msg = mensagens[Math.floor(Math.random() * mensagens.length)];
+    document.getElementById("mensagemDinamica").innerText = msg;
+
+    let tempos = ["~1 minuto", "~2 minutos", "rápido"];
+    let tempo = tempos[Math.floor(Math.random() * tempos.length)];
+
+    document.getElementById("statusBox").innerHTML = `
+      <div class="status-alert">
+      🟢 Atendimento disponível agora<br>
+      ⏱ Tempo estimado: ${tempo}<br>
+      📲 Continue para garantir prioridade no atendimento
+      </div>
+    `;
+
+  },2500);
+}
+
+function whats(){
+  let msg = "Olá, meu nome é " + nome + " e quero continuar meu atendimento sobre " + escolha;
+  window.location.href = "https://wa.me/5511940771149?text=" + encodeURIComponent(msg);
+}
+</script>
+
+</body>
+</html>
